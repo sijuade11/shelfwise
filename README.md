@@ -71,3 +71,21 @@ The sample dates are fixed in 2026 so the generated records and query-plan exerc
 
 The Week 3 build contains 225 loans, both views, and `idx_loans_member_id`. The member-filter query plan changed from `SCAN loans` before the index to `SEARCH loans USING INDEX idx_loans_member_id (member_id=?)` after it. The CTE and subquery versions returned the same five above-average members, and `PRAGMA foreign_key_check` returned no violations. At the time the database was built, `overdue_loans` returned 48 rows and `member_activity` returned all 10 members.
 
+
+## Week 4: Library Insights Report
+
+Week 4 answers 10 librarian questions using the existing Week 3 schema and records. The report uses the Week 3 database copy and fixes the overdue calculation date at 2026-12-09 for reproducible results.
+
+### Deliverables
+
+| File | Purpose |
+| --- | --- |
+| report.sql | Ten report queries using the existing books, authors, members, and loans tables |
+| REPORT.md | Executed result tables and one-line insights for each question |
+| ER_Diagram.svg | Diagram matching the repository schema |
+| shelfwise_week4.db | Copy of shelfwise_week3.db; the Week 3 source database is preserved |
+| DEMO_SCRIPT.md | 60-second demo outline |
+
+### Run Week 4
+
+Open shelfwise_week4.db in DB Browser for SQLite, then open report.sql in Execute SQL and run the numbered queries. The database can be rebuilt from schema.sql, seed.sql, and seed_week3.sql as described above. The report date is 2026-12-09; update the date in the overdue queries when refreshing the report.
